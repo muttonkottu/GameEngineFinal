@@ -266,7 +266,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a483edf34a058c94eb0619edda2da0cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BulletShooter
-  bulletPrefab: {fileID: 2642271965553981725, guid: 7574848ea703b9b4c9d8b739a01bf4cf, type: 3}
+  bullet: {fileID: 551650811757236697, guid: 7574848ea703b9b4c9d8b739a01bf4cf, type: 3}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -542,6 +542,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1562260859}
+  - component: {fileID: 1562260860}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -564,6 +565,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1562260860
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1562260858}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c5b3c5e14ae03140af3ff0c7fe84538, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  totalEnemies: 0
+  backupEnemies: 0
+  enemiesOnScene: 0
+  currentWave: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

@@ -44,6 +44,6 @@ public class BulletShooter : MonoBehaviour
     private void Shoot()
     {
         Bullet newBullet = bulletPool.Get();
-        newBullet.Launch(transform.position, transform.forward * bulletSpeed);
+        newBullet.Launch(transform.position, transform.up * bulletSpeed);
     }
 }
