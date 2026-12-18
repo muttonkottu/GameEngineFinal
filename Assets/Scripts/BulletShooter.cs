@@ -33,6 +33,10 @@ public class BulletShooter : MonoBehaviour
     
     private void Update()
     {
+        if (GameManager.Instance.waveEnded == true)
+        {
+            return;
+        }
         timer += Time.deltaTime;
         if (timer > 0.3f)
         {

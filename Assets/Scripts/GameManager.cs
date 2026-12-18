@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Chapter.Singleton;
 using UnityEngine;
 
@@ -12,6 +13,8 @@ public class GameManager : Singleton<GameManager>
     public int backupEnemies = 0;
     public int enemiesOnScene = 0;
     public int currentWave = 1;
+
+    public bool waveEnded = false;
 
     public static event Action OnEnemyKilled;
     public static event Action OnWaveStart;
@@ -27,14 +30,24 @@ public class GameManager : Singleton<GameManager>
     {
         OnEnemyKilled?.Invoke();
 
+        totalEnemies--;
+
         if (totalEnemies <= 0)
         {
-            currentWave++;
-            totalEnemies = baseEnemyAmount * enemyMult * (currentWave - 1);
-            WaveStarted();
+            waveEnded = true;
+            StartCoroutine(StartNextWave());
         }
     }
 
+    private IEnumerator StartNextWave()
+    {
+        yield return new WaitForSeconds(2);
+        waveEnded = false;
+        currentWave++;
+        totalEnemies = baseEnemyAmount * enemyMult * (currentWave - 1);
+        WaveStarted();
+    }
+    
     private void WaveStarted()
     {
         enemiesOnScene = totalEnemies;
