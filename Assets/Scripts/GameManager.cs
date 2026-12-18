@@ -4,25 +4,41 @@ using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
-    public readonly int baseEnemyAmount = 24;
-    private readonly int enemiesIncrementPerWave = 2;
-    
-    private int currentWave = 1;
-    private int enemiesLeft = 0;
+    public readonly int baseEnemyAmount = 12;
+    public readonly int maxEnemiesOnScene = 12;
+    private readonly int enemyMult = 2;
+
+    public int totalEnemies = 0;
+    public int backupEnemies = 0;
+    public int enemiesOnScene = 0;
+    public int currentWave = 1;
+
+    public static event Action OnEnemyKilled;
+    public static event Action OnWaveStart;
 
     private void Start()
     {
-        enemiesLeft = baseEnemyAmount;
+        totalEnemies = baseEnemyAmount;
+        WaveStarted();
+        currentWave = 1;
     }
 
     public void EnemyKilled()
     {
-        enemiesLeft--;
+        OnEnemyKilled?.Invoke();
 
-        if (enemiesLeft <= 0)
+        if (totalEnemies <= 0)
         {
             currentWave++;
-            enemiesLeft = baseEnemyAmount *  enemiesIncrementPerWave * (currentWave - 1); 
+            totalEnemies = baseEnemyAmount * enemyMult * (currentWave - 1);
+            WaveStarted();
         }
+    }
+
+    private void WaveStarted()
+    {
+        enemiesOnScene = totalEnemies;
+        backupEnemies = totalEnemies - enemiesOnScene;
+        OnWaveStart?.Invoke();
     }
 }
