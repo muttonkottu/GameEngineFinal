@@ -1,9 +1,10 @@
 using System;
 using UnityEngine;
+using Random = System.Random;
 
 public class EnemySpawner : MonoBehaviour
 {
-    private GameObject enemy;
+    [SerializeField] private GameObject enemy;
     
     private void OnEnable()
     {
@@ -11,8 +12,14 @@ public class EnemySpawner : MonoBehaviour
         GameManager.OnWaveStart += OnGameStartMethod;
     }
 
+    private void OnDisable()
+    {
+        
+    }
+
     private void OnGameStartMethod()
     {
+        print("Wave Started");
         for (int i = 0; i < GameManager.Instance.enemiesOnScene + 1; i++)
         {
             SpawnEnemy();
@@ -30,6 +37,7 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy()
     {
-        print("enemy spawning");
+        GameObject e = Instantiate(enemy);
+        e.transform.position = new Vector2(UnityEngine.Random.Range(-6f, 6f), transform.position.y);
     }
 }

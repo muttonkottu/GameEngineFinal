@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class GameManager : Singleton<GameManager>
 {
-    public readonly int baseEnemyAmount = 12;
-    public readonly int maxEnemiesOnScene = 12;
+    public readonly int baseEnemyAmount = 5;
+    public readonly int maxEnemiesOnScene = 5;
     private readonly int enemyMult = 2;
 
     public int totalEnemies = 0;
