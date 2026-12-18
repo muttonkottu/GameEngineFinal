@@ -11,3 +11,4 @@ Object pooling is added to the bullets and I've used unity's built in object poo
 - The barebones singleton is used from my weekly game engine project as it is just reusable code which I copied from the slides before. 
 - The movement code is also used from an older project, but changed to fit the 2d game.
 - I also checked the old submissions to remind me of how to do observer and factory, but I didn't copy those codes exactly. 
+- Used the object pooling code from the weekly submission and changed it to fit this game because they both used bullets. The weekly game was 3d so I had to change some stuff to make it work in 2d. 
